@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Lineage — The Evolution of Wireless Communication, 1G to 7G</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe6;
+  --paper-2:#eae3d6;
+  --ink:#1c1a17;
+  --ink-soft:#4a443c;
+  --rule:#cdc3b1;
+  --amber:#c6692b;
+  --amber-soft:#e0a35f;
+  --teal:#1f5e5b;
+  --violet:#6a4b8a;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-size:15px;line-height:1.65;
+  background-image:radial-gradient(var(--rule) 0.6px,transparent 0.6px);
+  background-size:22px 22px;
+}
+h1,h2,h3,.disp{font-family:var(--serif);font-weight:900;letter-spacing:-.01em;line-height:1.05;margin:0}
+a{color:var(--amber)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(244,239,230,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto}
+nav .brand{font-family:var(--serif);font-weight:900;font-size:17px;white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink-soft);font-size:12px;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap}
+nav a:hover{color:var(--amber)}
+
+/* HERO */
+header{padding:70px 0 50px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+header h1{font-size:clamp(38px,7vw,78px)}
+header h1 em{font-style:italic;font-weight:400;color:var(--amber)}
+header p.lede{max-width:620px;margin:22px 0 0;color:var(--ink-soft);font-size:15px}
+.wavebox{margin-top:34px;border:1px solid var(--rule);background:var(--paper-2);border-radius:3px;overflow:hidden}
+.wavebox svg{display:block;width:100%;height:120px}
+.wv{fill:none;stroke-width:1.6}
+@keyframes drift{to{transform:translateX(-200px)}}
+.wv-g{animation:drift 6s linear infinite}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+.stat{background:var(--paper);padding:16px}
+.stat b{display:block;font-family:var(--serif);font-size:26px}
+.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.sec-num{font-size:11px;letter-spacing:.25em;color:var(--amber)}
+section h2{font-size:clamp(26px,4vw,40px)}
+.sec-sub{color:var(--ink-soft);max-width:640px;margin:12px 0 34px}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--amber),var(--teal),var(--violet))}
+.gen{margin-bottom:14px;position:relative}
+.gen:before{content:"";position:absolute;left:-30px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--amber)}
+.gen[data-spec="1"]:before{border-color:var(--violet);border-style:dashed}
+.gen-btn{width:100%;text-align:left;cursor:pointer;background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;display:flex;align-items:center;gap:16px;font-family:var(--mono);transition:.18s}
+.gen-btn:hover{border-color:var(--amber);transform:translateX(3px)}
+.gen-g{font-family:var(--serif);font-size:30px;font-weight:900;min-width:52px}
+.gen-t{flex:1}
+.gen-t strong{display:block;font-size:14px}
+.gen-t span{font-size:12px;color:var(--ink-soft)}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid}
+.tag.ok{color:var(--teal);border-color:var(--teal)}
+.tag.proj{color:var(--violet);border-color:var(--violet)}
+.chev{color:var(--amber);font-size:18px;transition:.2s}
+.gen.open .chev{transform:rotate(90deg)}
+.panel{display:none;border:1px solid var(--rule);border-top:0;background:var(--paper-2);padding:22px 18px}
+.gen.open .panel{display:block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.spec dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-top:12px}
+.spec dd{margin:2px 0 0}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--rule)}
+.lists h4{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.lists ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+.pro h4{color:var(--teal)} .con h4{color:var(--amber)} .app h4{color:var(--violet)}
+
+/* CHART */
+.bars{border:1px solid var(--rule);background:var(--paper-2);padding:22px}
+.bar{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px;margin-bottom:10px}
+.bar .g{font-family:var(--serif);font-weight:900;font-size:17px}
+.track{height:16px;background:var(--paper);border:1px solid var(--rule)}
+.fill{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar .v{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.note{font-size:12px;color:var(--ink-soft);margin-top:14px}
+
+/* TABLE */
+.tscroll{overflow-x:auto;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;background:var(--paper)}
+th,td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--paper-2);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+tbody th{font-family:var(--serif);font-size:18px;font-weight:900;background:var(--paper)}
+tr:hover td{background:var(--paper-2)}
+
+/* FUTURE */
+.future{background:var(--ink);color:var(--paper);border-radius:4px;padding:30px;margin-top:8px}
+.future h3{color:var(--amber-soft);font-size:22px}
+.future .warn{border:1px dashed var(--amber-soft);padding:12px 14px;font-size:12.5px;color:var(--amber-soft);margin-bottom:24px}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.fcard{border:1px solid #3a352e;padding:16px;border-radius:3px}
+.fcard b{font-family:var(--serif);font-size:16px;display:block;margin-bottom:6px}
+.fcard p{margin:0;font-size:13px;color:#b9b1a4}
+
+/* REFS */
+ol.refs{padding-left:20px;font-size:13.5px;color:var(--ink-soft)}
+ol.refs li{margin-bottom:8px}
+footer{padding:40px 0 60px;font-size:12px;color:var(--ink-soft)}
+@media(max-width:560px){.gen-g{font-size:22px;min-width:40px}.future{padding:20px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Signal&nbsp;Lineage</span>
+  <a href="#timeline">Timeline</a>
+  <a href="#speed">Speeds</a>
+  <a href="#compare">Comparison</a>
+  <a href="#future">6G / 7G</a>
+  <a href="#refs">References</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">1979 — 2030s · Activity 1</div>
+  <h1>Five decades of <em>invisible</em> infrastructure.</h1>
+  <p class="lede">From a crackling analog voice channel to a projected terahertz fabric that senses as well as transmits. This is the lineage of mobile wireless — generation by generation, with every projection labelled as a projection.</p>
+
+  <div class="wavebox"><svg viewBox="0 0 800 120" preserveAspectRatio="none">
+    <g class="wv-g">
+      <path class="wv" stroke="#c6692b" opacity=".85" d="M0 60 Q 12 20 25 60 T 50 60 T 75 60 T 100 60 T 125 60 T 150 60 T 175 60 T 200 60 T 225 60 T 250 60 T 275 60 T 300 60 T 325 60 T 350 60 T 375 60 T 400 60 T 425 60 T 450 60 T 475 60 T 500 60 T 525 60 T 550 60 T 575 60 T 600 60 T 625 60 T 650 60 T 675 60 T 700 60 T 725 60 T 750 60 T 775 60 T 800 60 T 825 60 T 850 60 T 875 60 T 900 60 T 925 60 T 950 60 T 975 60 T 1000 60"/>
+      <path class="wv" stroke="#1f5e5b" opacity=".6" d="M0 75 Q 6 50 12 75 T 24 75 T 36 75 T 48 75 T 60 75 T 72 75 T 84 75 T 96 75 T 108 75 T 120 75 T 132 75 T 144 75 T 156 75 T 168 75 T 180 75 T 192 75 T 204 75 T 216 75 T 228 75 T 240 75 T 252 75 T 264 75 T 276 75 T 288 75 T 300 75 T 312 75 T 324 75 T 336 75 T 348 75 T 360 75 T 372 75 T 384 75 T 396 75 T 408 75 T 420 75 T 432 75 T 444 75 T 456 75 T 468 75 T 480 75 T 492 75 T 504 75 T 516 75 T 528 75 T 540 75 T 552 75 T 564 75 T 576 75 T 588 75 T 600 75 T 612 75 T 624 75 T 636 75 T 648 75 T 660 75 T 672 75 T 684 75 T 696 75 T 708 75 T 720 75 T 732 75 T 744 75 T 756 75 T 768 75 T 780 75 T 792 75 T 804 75 T 816 75 T 828 75 T 840 75 T 852 75 T 864 75 T 876 75 T 888 75 T 900 75 T 912 75 T 924 75 T 936 75 T 948 75 T 960 75 T 972 75 T 984 75 T 996 75 T 1008 75"/>
+      <path class="wv" stroke="#6a4b8a" opacity=".45" d="M0 42 Q 3 30 6 42 T 12 42 T 18 42 T 24 42 T 30 42 T 36 42 T 42 42 T 48 42 T 54 42 T 60 42 T 66 42 T 72 42 T 78 42 T 84 42 T 90 42 T 96 42 T 102 42 T 108 42 T 114 42 T 120 42 T 126 42 T 132 42 T 138 42 T 144 42 T 150 42 T 156 42 T 162 42 T 168 42 T 174 42 T 180 42 T 186 42 T 192 42 T 198 42 T 204 42 T 210 42 T 216 42 T 222 42 T 228 42 T 234 42 T 240 42 T 246 42 T 252 42 T 258 42 T 264 42 T 270 42 T 276 42 T 282 42 T 288 42 T 294 42 T 300 42 T 306 42 T 312 42 T 318 42 T 324 42 T 330 42 T 336 42 T 342 42 T 348 42 T 354 42 T 360 42 T 366 42 T 372 42 T 378 42 T 384 42 T 390 42 T 396 42 T 402 42 T 408 42 T 414 42 T 420 42 T 426 42 T 432 42 T 438 42 T 444 42 T 450 42 T 456 42 T 462 42 T 468 42 T 474 42 T 480 42 T 486 42 T 492 42 T 498 42 T 504 42 T 510 42 T 516 42 T 522 42 T 528 42 T 534 42 T 540 42 T 546 42 T 552 42 T 558 42 T 564 42 T 570 42 T 576 42 T 582 42 T 588 42 T 594 42 T 600 42 T 606 42 T 612 42 T 618 42 T 624 42 T 630 42 T 636 42 T 642 42 T 648 42 T 654 42 T 660 42 T 666 42 T 672 42 T 678 42 T 684 42 T 690 42 T 696 42 T 702 42 T 708 42 T 714 42 T 720 42 T 726 42 T 732 42 T 738 42 T 744 42 T 750 42 T 756 42 T 762 42 T 768 42 T 774 42 T 780 42 T 786 42 T 792 42 T 798 42 T 804 42 T 810 42 T 816 42 T 822 42 T 828 42 T 834 42 T 840 42 T 846 42 T 852 42 T 858 42 T 864 42 T 870 42 T 876 42 T 882 42 T 888 42 T 894 42 T 900 42 T 906 42 T 912 42 T 918 42 T 924 42 T 930 42 T 936 42 T 942 42 T 948 42 T 954 42 T 960 42 T 966 42 T 972 42 T 978 42 T 984 42 T 990 42 T 996 42 T 1002 42"/>
+    </g>
+  </svg></div>
+
+  <div class="stats">
+    <div class="stat"><b>~2.4 kbps</b><span>1G peak data</span></div>
+    <div class="stat"><b>20 Gbps</b><span>5G peak (spec)</span></div>
+    <div class="stat"><b>≈8,000,000×</b><span>1G → 5G jump</span></div>
+    <div class="stat"><b>2 of 7</b><span>generations still projected</span></div>
+  </div>
+</div></header>
+
+<section id="timeline"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">01</span><h2>The Timeline</h2></div>
+  <p class="sec-sub">Tap any generation to open its full specification card. Solid markers are deployed and standardised technologies; dashed violet markers are projections.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section id="speed"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Peak Data Rate, Visualised</h2></div>
+  <p class="sec-sub">Bars use a logarithmic scale — a linear one would render everything before 4G as an invisible sliver. Each step is roughly an order of magnitude or more.</p>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Generation Comparison</h2></div>
+  <p class="sec-sub">Side-by-side across the parameters that actually define a generation: switching, access method, spectrum and latency.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Gen</th><th>Era</th><th>Signal</th><th>Access method</th><th>Spectrum</th><th>Peak rate</th><th>Latency</th><th>Defining capability</th></tr></thead>
+    <tbody>
+      <tr><th>1G</th><td>1979–1990s</td><td>Analog</td><td>FDMA</td><td>~800–900 MHz</td><td>~2.4 kbps</td><td>n/a</td><td>Mobile voice</td></tr>
+      <tr><th>2G</th><td>1991–2000s</td><td>Digital</td><td>TDMA / CDMA</td><td>900 / 1800 MHz</td><td>64 kbps (384 kbps w/ EDGE)</td><td>~500 ms</td><td>SMS + encryption</td></tr>
+      <tr><th>3G</th><td>2001–2010s</td><td>Digital</td><td>WCDMA / HSPA</td><td>1.8–2.5 GHz</td><td>2 Mbps (42 Mbps HSPA+)</td><td>~100–500 ms</td><td>Mobile internet, video calls</td></tr>
+      <tr><th>4G</th><td>2009–present</td><td>All-IP packet</td><td>OFDMA + MIMO</td><td>600 MHz–2.6 GHz</td><td>100 Mbps–1 Gbps</td><td>~30–50 ms</td><td>HD streaming, VoLTE</td></tr>
+      <tr><th>5G</th><td>2019–present</td><td>All-IP, cloud-native</td><td>5G NR, massive MIMO</td><td>Sub-6 GHz + 24–47 GHz mmWave</td><td>10–20 Gbps</td><td>~1–10 ms</td><td>URLLC, mMTC, slicing</td></tr>
+      <tr style="color:var(--violet)"><th>6G*</th><td>~2030 (target)</td><td>AI-native</td><td>Under study (IMT-2030)</td><td>Up to sub-THz / THz</td><td>~1 Tbps (target)</td><td>&lt;1 ms (target)</td><td>Sensing + communication</td></tr>
+      <tr style="color:var(--violet)"><th>7G*</th><td>Speculative</td><td>Speculative</td><td>None defined</td><td>None defined</td><td>None defined</td><td>None defined</td><td>Concept only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">* 6G figures are research <em>targets</em> from ITU IMT-2030 work, not ratified performance. 7G has no standards body, no spectrum allocation and no agreed definition.</p>
+</div></section>
+
+<section id="future"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>What Comes Next</h2></div>
+  <p class="sec-sub">Everything below this line is a projection or a concept. None of it is deployed.</p>
+  <div class="future">
+    <div class="warn">⚠ PROJECTION ZONE — 6G is in the research and standardisation phase (ITU IMT-2030 framework, first specifications expected around 2028–2030). 7G is a speculative label with no standards body behind it. Treat the following as envisioned, not established.</div>
+
+    <h3>6G — in active research</h3>
+    <div class="fcards">
+      <div class="fcard"><b>Terahertz spectrum</b><p>Exploration above 100 GHz into the sub-THz band for enormous bandwidth — at the cost of severe range and blockage limits.</p></div>
+      <div class="fcard"><b>Joint sensing &amp; comms</b><p>ISAC: the network itself becomes a radar, detecting position, motion and even breathing while carrying data.</p></div>
+      <div class="fcard"><b>AI-native air interface</b><p>Machine learning embedded in the radio design rather than bolted on for optimisation.</p></div>
+      <div class="fcard"><b>Non-terrestrial networks</b><p>Satellites, HAPS and drones integrated as ordinary cells for genuine global coverage.</p></div>
+      <div class="fcard"><b>Holographic &amp; XR comms</b><p>Volumetric telepresence as the headline use case driving the ~1 Tbps and sub-millisecond targets.</p></div>
+      <div class="fcard"><b>Energy as a metric</b><p>Bits per joule treated as a first-class design target alongside throughput.</p></div>
+    </div>
+
+    <h3 style="margin-top:34px">7G — speculative concept</h3>
+    <div class="fcards">
+      <div class="fcard"><b>Space-integrated by default</b><p>Often imagined as seamless ground–air–space roaming with no distinction between terrestrial and satellite links.</p></div>
+      <div class="fcard"><b>Ambient, device-free access</b><p>Connectivity treated as an environmental utility rather than something a handset negotiates.</p></div>
+      <div class="fcard"><b>Brain–computer interfaces</b><p>Frequently cited in futurist literature; no technical basis in any standards work today.</p></div>
+      <div class="fcard"><b>Why it's unverifiable</b><p>No spectrum, no 3GPP release, no agreed KPIs. Any specific 7G number you see online is invented.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="refs"><div class="wrap">
+  <div class="sec-head"><span class="sec-num">05</span><h2>References</h2></div>
+  <p class="sec-sub">Primary standards bodies and industry sources used for the figures above.</p>
+  <ol class="refs">
+    <li>International Telecommunication Union (ITU-R) — IMT-2020 and IMT-2030 framework recommendations. <a href="https://www.itu.int" target="_blank" rel="noopener">itu.int</a></li>
+    <li>3GPP — Release 8 (LTE), Release 15–18 (5G NR / 5G-Advanced) specifications. <a href="https://www.3gpp.org" target="_blank" rel="noopener">3gpp.org</a></li>
+    <li>GSMA — Mobile Economy reports and network deployment data. <a href="https://www.gsma.com" target="_blank" rel="noopener">gsma.com</a></li>
+    <li>IEEE Communications Society — surveys on 6G, terahertz communication and ISAC.</li>
+    <li>ETSI — GSM, UMTS and LTE technical specification archives. <a href="https://www.etsi.org" target="_blank" rel="noopener">etsi.org</a></li>
+    <li>Qualcomm &amp; Ericsson technical white papers on 5G NR and 6G research directions.</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">
+  <strong>Signal Lineage</strong> · Activity 1 — Evolution of Wireless Communication (1G to 7G) · Shubhangam Sarkar, Roll No. 2403037, Section EL-1, Electrical Engineering, KIIT.<br>
+  Projected and speculative content is labelled throughout and must not be read as established fact.
+</div></footer>
+
+<script>
+const GENS=[
+ {g:"1G",y:"1979 – early 1990s",t:"The Analog Voice Era",spec:0,
+  freq:"800–900 MHz (AMPS: 824–894 MHz)",rate:"~2.4 kbps",tech:"FDMA, analog FM modulation, circuit switching",std:"AMPS (US), NMT (Nordics), TACS (UK)",
+  pro:["First truly mobile voice calls","Simple, cheap base-station hardware","Proved cellular frequency reuse worked"],
+  con:["Analog — no encryption, trivially eavesdropped","Very poor spectral efficiency and capacity","Bulky handsets, short battery life","No data, no SMS, no roaming between standards"],
+  app:["Car phones and early 'brick' handsets","Emergency and business voice communication"]},
+ {g:"2G",y:"1991 – 2000s",t:"Digital, and the Birth of Text",spec:0,
+  freq:"900 MHz / 1800 MHz (GSM bands)",rate:"64 kbps · GPRS (2.5G) up to 114 kbps · EDGE (2.75G) up to 384 kbps",
+  tech:"TDMA and CDMA, digital modulation (GMSK), A5 encryption, SIM cards",std:"GSM, IS-95 (cdmaOne), GPRS, EDGE",
+  pro:["Digital voice — clearer and encrypted","SMS and MMS as a mass medium","SIM cards made identity portable","Far better capacity per MHz than 1G"],
+  con:["Data rates far too low for real web use","Patchy coverage in rural regions","Circuit-switched data billed by time, not volume"],
+  app:["Text messaging and ringtone culture","Mobile banking via SMS","Early WAP browsing and email"]},
+ {g:"3G",y:"2001 – 2010s",t:"The Internet Goes Mobile",spec:0,
+  freq:"1.8 – 2.5 GHz",rate:"384 kbps – 2 Mbps · HSPA+ up to 42 Mbps",
+  tech:"WCDMA / UMTS, packet switching, HSDPA/HSUPA, spread spectrum",std:"UMTS, CDMA2000, HSPA, HSPA+",
+  pro:["Real mobile internet browsing","Video calling and mobile TV became possible","Always-on packet data billed by volume","Global roaming on a common standard"],
+  con:["Spectrum licences cost operators enormous sums","High power draw hurt battery life","Real-world speeds often far below peak","Latency still too high for live interaction"],
+  app:["Mobile web, app stores, GPS navigation","Video calls, mobile email","Early social media and streaming"]},
+ {g:"4G",y:"2009 – present",t:"All-IP and the Streaming Decade",spec:0,
+  freq:"600 MHz – 2.6 GHz",rate:"100 Mbps mobile – 1 Gbps stationary (LTE-Advanced)",
+  tech:"OFDMA, MIMO antennas, carrier aggregation, flat all-IP architecture, VoLTE",std:"LTE, LTE-Advanced, LTE-A Pro, WiMAX",
+  pro:["HD and 4K video streaming on a phone","Latency low enough for gaming and video calls","Pure IP network — voice becomes just another app","Mature, globally harmonised ecosystem"],
+  con:["Dense urban cells needed for peak speeds","Heavy data use strains backhaul capacity","Not designed for massive IoT device counts","Still too slow for industrial real-time control"],
+  app:["Netflix, YouTube, live streaming","Ride-hailing, mobile payments, cloud sync","Video conferencing and remote work"]},
+ {g:"5G",y:"2019 – present",t:"Three Networks in One",spec:0,
+  freq:"Sub-6 GHz (FR1) + mmWave 24–47 GHz (FR2)",rate:"1–10 Gbps typical peak · up to 20 Gbps in specification",
+  tech:"5G NR, massive MIMO, beamforming, network slicing, edge computing, small cells",std:"3GPP Release 15–18 (5G / 5G-Advanced), ITU IMT-2020",
+  pro:["Three service classes: eMBB, URLLC, mMTC","~1 ms latency enables remote control and automation","Supports ~1 million devices per km²","Network slicing gives each use case its own virtual network","Large efficiency gain per bit transmitted"],
+  con:["mmWave barely penetrates walls, rain or foliage","Needs very dense small-cell deployment — expensive","Higher device cost and complexity","Coverage and real speeds vary enormously by band"],
+  app:["Industrial IoT and smart factories","Connected and autonomous vehicles (V2X)","Remote surgery and tele-medicine trials","Fixed wireless broadband replacing fibre","Cloud gaming and AR/VR"]},
+ {g:"6G",y:"Projected ~2030",t:"Networks That Sense",spec:1,
+  freq:"Projected: sub-THz / THz bands above 100 GHz, alongside existing spectrum",rate:"Target: up to ~1 Tbps peak",
+  tech:"Under research: AI-native air interface, integrated sensing and communication (ISAC), reconfigurable intelligent surfaces, non-terrestrial networks",
+  std:"ITU IMT-2030 framework; 3GPP study phase. No ratified specification yet.",
+  pro:["Projected: sub-millisecond latency","Projected: network doubles as a sensing system","Projected: true global coverage via satellites","Projected: energy efficiency as a core design metric"],
+  con:["THz signals are absorbed by air and blocked by almost anything","Hardware for THz radios is immature and costly","Enormous infrastructure investment required","Sensing-capable networks raise serious privacy questions"],
+  app:["Envisioned: holographic telepresence","Envisioned: digital twins of cities and factories","Envisioned: precision healthcare monitoring","Envisioned: fully autonomous transport systems"]},
+ {g:"7G",y:"Speculative — no timeline",t:"A Label, Not a Standard",spec:1,
+  freq:"Not defined by any standards body",rate:"Not defined",
+  tech:"Speculative only: space-integrated networking, ambient device-free connectivity, brain–computer interfaces",
+  std:"None. No ITU framework, no 3GPP release, no spectrum allocation.",
+  pro:["Speculative: seamless ground–air–space roaming","Speculative: connectivity as an invisible utility","Useful as a thought experiment for long-range research"],
+  con:["No agreed definition — any specific figure quoted is invented","No regulatory or standards process exists","Physical limits of spectrum and energy may bound progress long before '7G'"],
+  app:["Concept only — nothing deployed, trialled or specified"]}
+];
+
+const COLORS=["#c6692b","#c6692b","#1f5e5b","#1f5e5b","#1f5e5b","#6a4b8a","#6a4b8a"];
+
+document.getElementById('tl').innerHTML=GENS.map((d,i)=>`
+<div class="gen" data-spec="${d.spec}">
+  <button class="gen-btn" onclick="this.parentNode.classList.toggle('open')">
+    <span class="gen-g" style="color:${COLORS[i]}">${d.g}</span>
+    <span class="gen-t"><strong>${d.t}</strong><span>${d.y}</span></span>
+    <span class="tag ${d.spec?'proj':'ok'}">${d.spec?'projected':'deployed'}</span>
+    <span class="chev">›</span>
+  </button>
+  <div class="panel">
+    <div class="grid2">
+      <dl class="spec">
+        <dt>Operating frequency</dt><dd>${d.freq}</dd>
+        <dt>Peak data rate</dt><dd>${d.rate}</dd>
+      </dl>
+      <dl class="spec">
+        <dt>Underlying technology</dt><dd>${d.tech}</dd>
+        <dt>Standards</dt><dd>${d.std}</dd>
+      </dl>
+    </div>
+    <div class="lists">
+      <div class="pro"><h4>Advantages</h4><ul>${d.pro.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="con"><h4>Limitations</h4><ul>${d.con.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="app"><h4>Applications</h4><ul>${d.app.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>
+  </div>
+</div>`).join('');
+
+const RATES=[
+ {g:"1G",v:0.0024,l:"2.4 kbps"},{g:"2G",v:0.384,l:"384 kbps (EDGE)"},
+ {g:"3G",v:42,l:"42 Mbps (HSPA+)"},{g:"4G",v:1000,l:"1 Gbps"},
+ {g:"5G",v:20000,l:"20 Gbps"},{g:"6G",v:1000000,l:"~1 Tbps (target)"},
+ {g:"7G",v:0,l:"undefined"}];
+const maxL=Math.log10(1000000);
+document.getElementById('bars').innerHTML=RATES.map((r,i)=>{
+ const pct=r.v?Math.max(2,(Math.log10(r.v*1000)/Math.log10(1000000*1000))*100):0;
+ return `<div class="bar"><span class="g" style="color:${COLORS[i]}">${r.g}</span>
+ <span class="track"><span class="fill" data-w="${pct}" style="background:${COLORS[i]}"></span></span>
+ <span class="v">${r.l}</span></div>`;}).join('')
+ +`<p class="note">Values are peak theoretical rates from specifications, not typical real-world throughput. 6G is a research target; 7G has no defined rate.</p>`;
+
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',i*90));o.disconnect();}})},{threshold:.3})
+  .observe(document.getElementById('bars'));
+</script>
+</body>
+</html>
